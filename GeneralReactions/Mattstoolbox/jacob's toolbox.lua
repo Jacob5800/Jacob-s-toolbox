@@ -74,10 +74,45 @@ local tbl =
 								"ab86153d-46f9-5d16-9902-342adb140bba",
 								true,
 							},
+							
+							{
+								"e78a174c-7cbb-85e0-91f3-57e66ad39205",
+								true,
+							},
 						},
 						displayPath = "Quantum40",
 						name = "NO DEBUFF",
 						uuid = "fb6639f3-4878-24f3-be47-10a019724da4",
+						version = 2.1,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "data.q40_no_debuff_next = Now() + 5000\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"22e37a6e-3216-796e-9b04-67b9ef438e3d",
+								true,
+							},
+							
+							{
+								"ab86153d-46f9-5d16-9902-342adb140bba",
+								true,
+							},
+							
+							{
+								"e78a174c-7cbb-85e0-91f3-57e66ad39205",
+								true,
+							},
+						},
+						displayPath = "Quantum40",
+						name = "Start 5s gap",
+						uuid = "ba30110d-e50e-d554-a1c5-f4ba156cbbfc",
 						version = 2.1,
 					},
 				},
@@ -122,6 +157,19 @@ local tbl =
 						displayPath = "Quantum40",
 						name = "Missing Dark + Light Vengeance",
 						uuid = "ab86153d-46f9-5d16-9902-342adb140bba",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local nextAt = data.q40_no_debuff_next\nreturn nextAt == nil or Now() >= nextAt",
+						dequeueIfLuaFalse = true,
+						displayPath = "Quantum40",
+						name = "5s since last alert",
+						uuid = "e78a174c-7cbb-85e0-91f3-57e66ad39205",
 						version = 3,
 					},
 				},
